@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare AI - Smart Healthcare System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white text-xl">🏥</span>
+                    </div>
+
+                    <span class="ml-3 text-lg md:text-xl font-bold">
+                        MediCare AI
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Desktop Buttons -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="showLoginModal()" class="text-blue-600">
+                        Login
+                    </button>
+
+                    <button onclick="showSignupModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuBtn" class="md:hidden text-2xl">
+                    ☰
+                </button>
+
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4">
+
+                <a href="#home" class="block py-2">Home</a>
+                <a href="#features" class="block py-2">Features</a>
+                <a href="#how-it-works" class="block py-2">How It Works</a>
+                <a href="#contact" class="block py-2">Contact</a>
+
+                <div class="mt-4 space-y-2">
+                    <button onclick="showLoginModal()" class="w-full border p-2 rounded">
+                        Login
+                    </button>
+
+                    <button onclick="showSignupModal()" class="w-full bg-blue-600 text-white p-2 rounded">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 fade-in">
+                    AI-Powered Healthcare
+                    <span class="block text-blue-200">Made Simple</span>
+                </h1>
+                <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto fade-in">
+                    Get instant symptom analysis, connect with specialists, and manage your health with our intelligent
+                    healthcare platform
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                    <button onclick="startSymptomCheck()"
+                        class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg">
+                        🔍 Check Symptoms Now
+                    </button>
+                    <a href="doctor.html">
+                        <button
+                            class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                            👨‍⚕️ Doctor Portal
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Comprehensive Healthcare Solutions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our AI-powered platform serves patients, doctors, and
+                    administrators with cutting-edge technology</p>
+            </div>
+
+            <!-- User Type Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Patient Features -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl card-hover">
+                    <div class="text-4xl mb-4">🧑‍⚕️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">For Patients</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> AI Symptom Analysis
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Doctor Recommendations
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Easy Appointment
+                            Booking</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Medical History Access
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Digital Prescriptions
+                        </li>
+                    </ul>
+                    <button onclick="showPatientDemo()"
+                        class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                        Try Patient Portal
+                    </button>
+                </div>
+
+                <!-- Doctor Features -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-2xl card-hover">
+                    <div class="text-4xl mb-4">👨‍⚕️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">For Doctors</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Profile Management</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Appointment Dashboard
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Patient History View
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> E-Prescription Upload
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Schedule Management
+                        </li>
+                    </ul>
+                    <button onclick="showDoctorDemo()"
+                        class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">
+                        Doctor Dashboard
+                    </button>
+                </div>
+
+                <!-- Admin Features -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl card-hover">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">For Admins</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> User Management</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Doctor Verification
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> System Analytics</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Activity Monitoring
+                        </li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Report Generation</li>
+                    </ul>
+                    <button onclick="showAdminDemo()"
+                        class="mt-6 w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        Admin Panel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600">Simple steps to better healthcare</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div
+                        class="w-16 h-16 bg-blue-600 rrounded-full flex items-center justify-center mx-auto mb-4 pulse-animation">
+                        <span class="text-white text-2xl">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Describe Symptoms</h3>
+                    <p class="text-gray-600">Input your symptoms using our intuitive interface</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI Analysis</h3>
+                    <p class="text-gray-600">Our AI analyzes symptoms and suggests possible conditions</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Find Specialist</h3>
+                    <p class="text-gray-600">Get matched with the right specialist for your condition</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">4</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Book & Consult</h3>
+                    <p class="text-gray-600">Schedule appointment and receive professional care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Built with Modern Technology
+                </h2>
+
+                <p class="text-xl text-gray-600">
+                    Powered by cutting-edge AI and secure infrastructure
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto">
+
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-semibold mb-2">Backend</h3>
+                    <p class="text-sm text-gray-600">Spring Boot, Java</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="font-semibold mb-2">Frontend</h3>
+                    <p class="text-sm text-gray-600">HTML, CSS, JavaScript</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="font-semibold mb-2">Security</h3>
+                    <p class="text-sm text-gray-600">JWT, Spring Security</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold">🏥</span>
+                        </div>
+                        <span class="text-xl font-bold">MediCare AI</span>
+                    </div>
+                    <p class="text-gray-400">Revolutionizing healthcare with AI-powered solutions for better patient
+                        outcomes.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Features</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Symptom Checker</li>
+                        <li>Doctor Matching</li>
+                        <li>Appointment Booking</li>
+                        <li>Medical Records</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">For Professionals</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Doctor Registration</li>
+                        <li>Practice Management</li>
+                        <li>Patient Analytics</li>
+                        <li>E-Prescriptions</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📧 support@medicareai.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>🏢 123 Healthcare Ave</li>
+                        <li>🌐 www.medicareai.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MediCare AI. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Login</h2>
+                <button onclick="closeModal('loginModal')"
+                    class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                    <input type="email"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <input type="password"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Login as</label>
+                    <select
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Sign Up</h2>
+                <button onclick="closeModal('signupModal')"
+                    class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <form onsubmit="handleSignup(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                    <input type="text"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                    <input type="email"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                    <input type="password"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Register as</label>
+                    <select
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Symptom Checker Modal -->
+    <div id="symptomModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">AI Symptom Checker</h2>
+                <button onclick="closeModal('symptomModal')"
+                    class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+
+            <div id="symptomStep1" class="symptom-step">
+                <h3 class="text-lg font-semibold mb-4">Describe your symptoms</h3>
+                <textarea id="symptomInput"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-32"
+                    placeholder="Please describe your symptoms in detail..."></textarea>
+                <div class="mt-6">
+                    <h4 class="font-medium mb-3">Common symptoms (click to add):</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="addSymptom('Headache')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Headache</button>
+                        <button onclick="addSymptom('Fever')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Fever</button>
+                        <button onclick="addSymptom('Cough')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Cough</button>
+                        <button onclick="addSymptom('Fatigue')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Fatigue</button>
+                        <button onclick="addSymptom('Nausea')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Nausea</button>
+                        <button onclick="addSymptom('Chest Pain')"
+                            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm hover:bg-blue-200">Chest
+                            Pain</button>
+                    </div>
+                </div>
+                <button onclick="analyzeSymptoms()"
+                    class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    Analyze Symptoms
+                </button>
+            </div>
+
+            <div id="symptomResults" class="symptom-step hidden">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-green-600 text-2xl">✓</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800">Analysis Complete</h3>
+                </div>
+
+                <div id="analysisResults" class="space-y-4">
+
+
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="bookAppointment()"
+                        class="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Book Appointment
+                    </button>
+                    <button onclick="resetSymptomChecker()"
+                        class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-50 transition-colors font-medium">
+                        Check Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Book Appointment</h2>
+
+                <button onclick="closeModal('appointmentModal')" class="text-2xl">&times;</button>
+            </div>
+
+            <form onsubmit="confirmAppointment(event)">
+
+                <div class="mb-4">
+                    <label class="block mb-2">Patient Name</label>
+
+                    <input id="patientName" type="text" required class="w-full p-3 border rounded-lg">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block mb-2">Doctor</label>
+
+                    <select id="doctorName" class="w-full p-3 border rounded-lg">
+
+                        <option>General Physician</option>
+                        <option>Cardiologist</option>
+                        <option>Neurologist</option>
+
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block mb-2">Date</label>
+
+                    <input id="appointmentDate" type="date" required class="w-full p-3 border rounded-lg">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block mb-2">Time</label>
+
+                    <input id="appointmentTime" type="time" required class="w-full p-3 border rounded-lg">
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg">
+
+                    Confirm Appointment
+
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+
+    <script>
+
+
+        const menuBtn = document.getElementById("menuBtn");
+
+        menuBtn.addEventListener("click", () => {
+
+            document.getElementById("mobileMenu")
+                .classList.toggle("hidden");
+
+        });
+
+        // Navigation smooth scrolling
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function showSignupModal() {
+            document.getElementById('signupModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Login functionality would connect to your Spring Boot backend with JWT authentication!');
+            closeModal('loginModal');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            alert('Signup functionality would create a new user account in your MySQL database!');
+            closeModal('signupModal');
+        }
+
+        // Symptom checker functions
+        function startSymptomCheck() {
+            document.getElementById('symptomModal').classList.remove('hidden');
+            resetSymptomChecker();
+        }
+
+        function addSymptom(symptom) {
+            const textarea = document.getElementById('symptomInput');
+            const currentText = textarea.value;
+            if (currentText && !currentText.endsWith(' ')) {
+                textarea.value = currentText + ', ' + symptom;
+            } else {
+                textarea.value = currentText + symptom;
+            }
+        }
+
+        function analyzeSymptoms() {
+            const symptoms = document.getElementById('symptomInput').value;
+            if (!symptoms.trim()) {
+                alert('Please describe your symptoms first.');
+                return;
+            }
+
+            // Simulate AI analysis
+            document.getElementById('symptomStep1').classList.add('hidden');
+
+            // Show loading for 2 seconds
+            setTimeout(() => {
+                showAnalysisResults(symptoms);
+                document.getElementById('symptomResults').classList.remove('hidden');
+            }, 2000);
+        }
+
+        function showAnalysisResults(symptoms) {
+            const resultsContainer = document.getElementById('analysisResults');
+
+            // Simulate AI predictions based on symptoms
+            const predictions = generatePredictions(symptoms);
+
+            resultsContainer.innerHTML = `
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                    <p class="text-sm text-yellow-800">
+                        <strong>Disclaimer:</strong> This is an AI-powered analysis for informational purposes only. Please consult with a healthcare professional for proper diagnosis.
+                    </p>
+                </div>
+                
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                    <h4 class="font-semibold text-blue-800 mb-2">Possible Conditions:</h4>
+                    <ul class="space-y-2">
+                        ${predictions.conditions.map(condition =>
+                `<li class="flex items-center text-blue-700">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                ${condition.name} (${condition.confidence}% match)
+                            </li>`
+            ).join('')}
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-green-800 mb-2">Recommended Specialist:</h4>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-200 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-green-700 text-xl">${predictions.specialist.icon}</span>
+                        </div>
+                        <div>
+                            <p class="font-medium text-green-800">${predictions.specialist.type}</p>
+                            <p class="text-sm text-green-600">${predictions.specialist.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generatePredictions(symptoms) {
+            // Simple keyword-based prediction simulation
+            const lowerSymptoms = symptoms.toLowerCase();
+
+            if (lowerSymptoms.includes('headache') || lowerSymptoms.includes('head')) {
+                return {
+                    conditions: [
+                        { name: 'Tension Headache', confidence: 85 },
+                        { name: 'Migraine', confidence: 70 },
+                        { name: 'Sinus Headache', confidence: 60 }
+                    ],
+                    specialist: {
+                        type: 'Neurologist',
+                        icon: '🧠',
+                        description: 'Specializes in nervous system disorders including headaches'
+                    }
+                };
+            } else if (lowerSymptoms.includes('chest') || lowerSymptoms.includes('heart')) {
+                return {
+                    conditions: [
+                        { name: 'Chest Muscle Strain', confidence: 75 },
+                        { name: 'Acid Reflux', confidence: 65 },
+                        { name: 'Anxiety', confidence: 55 }
+                    ],
+                    specialist: {
+                        type: 'Cardiologist',
+                        icon: '❤️',
+                        description: 'Specializes in heart and cardiovascular conditions'
+                    }
+                };
+            } else if (lowerSymptoms.includes('fever') || lowerSymptoms.includes('cough')) {
+                return {
+                    conditions: [
+                        { name: 'Common Cold', confidence: 80 },
+                        { name: 'Flu', confidence: 70 },
+                        { name: 'Upper Respiratory Infection', confidence: 65 }
+                    ],
+                    specialist: {
+                        type: 'General Physician',
+                        icon: '👨‍⚕️',
+                        description: 'Provides comprehensive primary healthcare'
+                    }
+                };
+            } else {
+                return {
+                    conditions: [
+                        { name: 'General Consultation Needed', confidence: 90 },
+                        { name: 'Routine Check-up', confidence: 75 }
+                    ],
+                    specialist: {
+                        type: 'General Physician',
+                        icon: '👨‍⚕️',
+                        description: 'Provides comprehensive primary healthcare'
+                    }
+                };
+            }
+        }
+
+        function resetSymptomChecker() {
+            document.getElementById('symptomInput').value = '';
+            document.getElementById('symptomStep1').classList.remove('hidden');
+            document.getElementById('symptomResults').classList.add('hidden');
+        }
+
+        function bookAppointment() {
+
+            document.getElementById(
+                'appointmentModal'
+            ).classList.remove('hidden');
+
+        }
+
+
+        function confirmAppointment(event) {
+
+            event.preventDefault();
+
+            const patient =
+                document.getElementById(
+                    'patientName'
+                ).value;
+
+            const doctor =
+                document.getElementById(
+                    'doctorName'
+                ).value;
+
+            const date =
+                document.getElementById(
+                    'appointmentDate'
+                ).value;
+
+            const time =
+                document.getElementById(
+                    'appointmentTime'
+                ).value;
+
+            alert(
+                `Appointment Booked Successfully!
+
+Patient: ${patient}
+Doctor: ${doctor}
+Date: ${date}
+Time: ${time}`
+            );
+
+            closeModal('appointmentModal');
+            closeModal('symptomModal');
+
+        }
+
+        // Demo functions for different portals
+        function showPatientDemo() {
+            alert('Patient portal would include:\n• Symptom checker\n• Appointment booking\n• Medical history\n• Prescription access\n• Doctor communication');
+        }
+
+        function showDoctorDemo() {
+            alert('Doctor portal would include:\n• Patient management\n• Appointment scheduling\n• Medical records access\n• Prescription management\n• Analytics dashboard');
+        }
+
+        function showDoctorPortal() {
+            alert('Doctor registration and login portal would connect to your Spring Boot backend for authentication and profile management!');
+        }
+
+        function showAdminDemo() {
+            alert('Admin panel would include:\n• User management\n• Doctor verification\n• System analytics\n• Report generation\n• Platform monitoring');
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function (event) {
+            const modals = ['loginModal', 'signupModal', 'symptomModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    closeModal(modalId);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

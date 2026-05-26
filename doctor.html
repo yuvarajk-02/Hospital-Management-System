@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Doctor Portal</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+}
+
+.card{
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.modal{
+background:rgba(0,0,0,0.5);
+}
+</style>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<div class="bg-green-600 text-white p-5 shadow">
+
+<div class="flex justify-between items-center">
+
+<h1 class="text-2xl font-bold">
+👨‍⚕️ Doctor Portal
+</h1>
+
+<a href="index.html">
+<button class="bg-white text-green-600 px-4 py-2 rounded">
+← Back
+</button>
+</a>
+
+</div>
+
+</div>
+
+
+<div class="max-w-6xl mx-auto p-6">
+
+<!-- Doctor Profile -->
+
+<div class="bg-white rounded-xl shadow p-6 mb-8">
+
+<div class="flex flex-col md:flex-row items-center">
+
+<img
+src="https://randomuser.me/api/portraits/men/32.jpg"
+class="w-32 h-32 rounded-full">
+
+<div class="md:ml-8 mt-4">
+
+<h2 class="text-2xl font-bold">
+Dr. John Smith
+</h2>
+
+<p class="text-green-600">
+Cardiologist
+</p>
+
+<p>Experience : 10 Years</p>
+
+<p>Hospital : MediCare Hospital</p>
+
+<p>Email : doctor@gmail.com</p>
+
+<p>Phone : +91 9876543210</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Search -->
+
+<div class="mb-6">
+
+<input
+id="search"
+type="text"
+placeholder="Search patient..."
+class="w-full p-3 rounded-lg border"
+onkeyup="searchPatient()">
+
+</div>
+
+
+<!-- Dashboard -->
+
+<div class="grid md:grid-cols-3 gap-6 mb-8">
+
+<div class="bg-blue-500 text-white p-6 rounded-xl shadow card">
+
+<h2 id="patientCount" class="text-3xl font-bold">
+125
+</h2>
+
+<p>Total Patients</p>
+
+</div>
+
+
+<div class="bg-purple-500 text-white p-6 rounded-xl shadow card">
+
+<h2 id="appointmentCount" class="text-3xl font-bold">
+3
+</h2>
+
+<p>Today's Appointments</p>
+
+</div>
+
+
+<div class="bg-orange-500 text-white p-6 rounded-xl shadow card">
+
+<h2 class="text-3xl font-bold">
+8
+</h2>
+
+<p>Pending Reports</p>
+
+</div>
+
+</div>
+
+
+
+<!-- Appointment Table -->
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h2 class="text-xl font-bold mb-4">
+
+Appointments
+
+</h2>
+
+<div class="overflow-x-auto">
+
+<table class="w-full">
+
+<thead>
+
+<tr class="bg-gray-200">
+
+<th class="p-3">Patient</th>
+
+<th class="p-3">Time</th>
+
+<th class="p-3">Status</th>
+
+<th class="p-3">Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="appointmentTable">
+
+<tr>
+
+<td class="p-3 patientName">
+
+Raj Kumar
+
+</td>
+
+<td class="p-3">
+
+10:00 AM
+
+</td>
+
+<td class="p-3 status text-green-600">
+
+Confirmed
+
+</td>
+
+<td class="p-3 space-x-2">
+
+<button
+onclick="viewPatient('Raj Kumar')"
+class="bg-blue-600 text-white px-3 py-1 rounded">
+
+View
+
+</button>
+
+<button
+onclick="accept(this)"
+class="bg-green-600 text-white px-3 py-1 rounded">
+
+Accept
+
+</button>
+
+<button
+onclick="cancel(this)"
+class="bg-red-600 text-white px-3 py-1 rounded">
+
+Cancel
+
+</button>
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td class="p-3 patientName">
+
+Priya
+
+</td>
+
+<td class="p-3">
+
+11:30 AM
+
+</td>
+
+<td class="p-3 status text-yellow-600">
+
+Pending
+
+</td>
+
+<td class="p-3 space-x-2">
+
+<button
+onclick="viewPatient('Priya')"
+class="bg-blue-600 text-white px-3 py-1 rounded">
+
+View
+
+</button>
+
+<button
+onclick="accept(this)"
+class="bg-green-600 text-white px-3 py-1 rounded">
+
+Accept
+
+</button>
+
+<button
+onclick="cancel(this)"
+class="bg-red-600 text-white px-3 py-1 rounded">
+
+Cancel
+
+</button>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td class="p-3 patientName">
+
+Arun
+
+</td>
+
+<td class="p-3">
+
+2:00 PM
+
+</td>
+
+<td class="p-3 status text-red-600">
+
+Cancelled
+
+</td>
+
+<td class="p-3 space-x-2">
+
+<button
+onclick="viewPatient('Arun')"
+class="bg-blue-600 text-white px-3 py-1 rounded">
+
+View
+
+</button>
+
+<button
+onclick="accept(this)"
+class="bg-green-600 text-white px-3 py-1 rounded">
+
+Accept
+
+</button>
+
+<button
+onclick="cancel(this)"
+class="bg-red-600 text-white px-3 py-1 rounded">
+
+Cancel
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Modal -->
+
+<div
+id="patientModal"
+class="hidden fixed inset-0 modal flex justify-center items-center">
+
+<div class="bg-white p-6 rounded-lg w-96">
+
+<div class="flex justify-between">
+
+<h2 class="text-xl font-bold">
+
+Patient Details
+
+</h2>
+
+<button onclick="closeModal()">
+
+✖
+
+</button>
+
+</div>
+
+<div id="patientInfo" class="mt-4">
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function viewPatient(name){
+
+document.getElementById(
+"patientModal"
+).classList.remove(
+"hidden"
+);
+
+document.getElementById(
+"patientInfo"
+).innerHTML=`
+
+<p><b>Name:</b> ${name}</p>
+
+<p><b>Age:</b> 30</p>
+
+<p><b>Symptoms:</b> Fever</p>
+
+<p><b>Blood Group:</b> O+</p>
+
+`;
+
+}
+
+
+
+function closeModal(){
+
+document.getElementById(
+"patientModal"
+).classList.add(
+"hidden"
+);
+
+}
+
+
+
+function accept(btn){
+
+let row=btn.closest("tr");
+
+let status=row.querySelector(".status");
+
+status.innerHTML="Confirmed";
+
+status.className="p-3 status text-green-600";
+
+}
+
+
+
+function cancel(btn){
+
+let row=btn.closest("tr");
+
+let status=row.querySelector(".status");
+
+status.innerHTML="Cancelled";
+
+status.className="p-3 status text-red-600";
+
+}
+
+
+
+function searchPatient(){
+
+let input=document.getElementById(
+"search"
+).value.toLowerCase();
+
+let rows=document.querySelectorAll(
+"#appointmentTable tr"
+);
+
+rows.forEach(row=>{
+
+let name=row.querySelector(
+".patientName"
+).innerText.toLowerCase();
+
+row.style.display=
+name.includes(input)
+?"":"none";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
